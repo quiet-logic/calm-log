@@ -55,18 +55,19 @@ The child's path is always: **feelings check → tiles for that feeling →
  landscape                                   portrait
  ┌──────────────────────────────────────┐    ┌────────────┐
  │  ┌────────┐  ┌────────┐  ┌────────┐  │    │ ┌────────┐ │
- │  │   🙂   │  │   😐   │  │   😣   │  │    │ │   🙂   │ │
+ │  │   😄   │  │   😟   │  │   😡   │  │    │ │   😄   │ │
  │  │ Green  │  │ Amber  │  │  Red   │  │    │ └────────┘ │
  │  └────────┘  └────────┘  └────────┘  │    │ ┌────────┐ │
- └──────────────────────────────────────┘    │ │   😐   │ │
+ └──────────────────────────────────────┘    │ │   😟   │ │
                                              │ └────────┘ │
                                              │ ┌────────┐ │
-                                             │ │   😣   │ │
+                                             │ │   😡   │ │
                                              │ └────────┘ │
                                              └────────────┘
 ```
 
-- **3 options**: Green 🙂, Amber 😐, Red 😣 — big face pictures on **muted**
+- **3 options**: Green 😄 (happy), Amber 😟 (worried), Red 😡 (angry) —
+  clear, strong expressions chosen by the parent — as big pictures on **muted**
   green, amber and red backgrounds (see §5). Each has a face *and* a colour,
   so it never relies on colour alone. The small word under each is for the
   parent and screen readers; the child doesn't need to read it.
@@ -79,6 +80,9 @@ The child's path is always: **feelings check → tiles for that feeling →
 - **The choice is never stored, recorded or sent** (see §8). It only decides
   which tiles are shown next, and is forgotten immediately.
 - The faces may later be swapped for original drawn pictures; emoji first.
+- **Hidden parent entrance:** pressing and holding the **top-left corner**
+  (an empty area, not a button) for about 3 seconds opens the parent PIN pad
+  (§3.4). Nothing is drawn there, so it isn't a 4th option for the child.
 
 ### 3.2 Screen 2 — Tiles for that feeling
 
@@ -130,12 +134,66 @@ The child's path is always: **feelings check → tiles for that feeling →
   tile screen shows only the Back tile. No error text.
 - A tile with a missing field, an unknown group or feeling, or an invalid or
   disallowed link (§6.2) is **not shown**.
-- Problems are only ever reported in the parent screen (later) or the
+- Problems are only ever reported in the parent screen (§3.4) or the
   browser's developer console, never to the child.
 
-### 3.4 Later screens (designed for, not built in v1)
+### 3.4 Parent screen (version 1, Stage 4)
 
-- **Parent screen** behind a parent gate (see §9.2).
+For the parent only. The "6 options" rule applies to the child's screens, not
+this one, but it keeps the same calm look.
+
+**Getting in — PIN gate**
+- Press and hold the top-left corner of the feelings check for ~3 seconds →
+  a number pad appears with 4 dots.
+- **Default PIN: `2468`.** Until the parent changes it, the parent screen
+  shows a gentle reminder to set their own.
+- The PIN is stored on the iPad only, scrambled (salted SHA-256 hash), never
+  as the plain number. It's never sent anywhere.
+- Wrong PIN → the dots clear quietly. After 3 wrong tries the pad closes and
+  the corner does nothing for 60 seconds. No sounds, no red, no messages.
+- A "Close" button on the pad returns to the feelings check.
+- Attempts are not recorded beyond the short lockout timer.
+- The default PIN appears in the public code. That's fine for keeping a
+  child out, but is why changing it is recommended.
+
+**What it shows**
+1. **Tiles needing a picture** at the top: "These tiles have no picture
+   yet", each with an **Add picture** button (see below).
+2. **All tiles** from `tiles.json`: picture/emoji, label, group, feelings,
+   shown or hidden — and **why** a tile is hidden (e.g. "link not allowed",
+   "unknown feeling").
+3. When `tiles.json` was last loaded, and whether the last attempt failed
+   (e.g. "Using saved copy — the newest file has a mistake").
+4. A per-feeling preview count (e.g. "Red: 3 tiles") with a warning if a
+   feeling has more than 5 (extras aren't shown).
+5. **Change PIN.**
+6. **Check for app updates** (refreshes the app's saved files).
+7. **Exit** → back to the feelings check.
+
+It does **not** edit `tiles.json` (there's no server); tile changes are made
+in GitHub.
+
+**Pictures for tiles (stored on this iPad only)**
+- **Add picture** opens the iPad's own picker (Photo Library / Take Photo /
+  Choose File). Suggested: screenshot the show's page in the Netflix app, or
+  photograph a toy or book of the character.
+- The app centre-crops it to a square, shrinks it (≈ 512 × 512), and
+  **softens its colours** (lower saturation and contrast) to match the calm
+  design. A preview is shown before saving, with **Use** / **Cancel**.
+- Saved in the app's on-device storage (IndexedDB), keyed by tile `id`.
+  **Never uploaded, never put in the repo, never published.**
+- Each picture can be **Replaced** or **Removed**. A tile without a picture
+  falls back to its `icon` emoji/image from `tiles.json`.
+- When a new tile appears in `tiles.json` without a picture, it's listed at
+  the top of the parent screen (the prompt). Nothing is shown to the child.
+- **Emoji suggestions:** for tiles with no picture, the parent screen may
+  suggest an emoji from the label using a small built-in word list (e.g.
+  "train" → 🚂). Offline, no lookups. The suggestion is only shown to the
+  parent to copy into `tiles.json`.
+- Caveats: deleting the Calm Tiles icon from the Home Screen erases the
+  pictures and PIN; the iPad may clear website storage that goes unused for
+  a long time (Home Screen web apps are believed to be treated more gently
+  than Safari — **not confirmed**).
 
 ## 4. Tile data format — `docs/tiles.json`
 
@@ -338,7 +396,8 @@ app for a service, we stop and decide together (options include accepting a
 - Opening a show or game still needs the internet; that's outside the app.
   No "you're offline" messages are shown to the child.
 - Note: on iPad, a Home Screen web app keeps its own storage, separate from
-  Safari. Removing it from the Home Screen erases that storage.
+  Safari. Removing it from the Home Screen erases that storage (saved
+  `tiles.json`, tile pictures and the parent PIN).
 
 ## 8. Privacy and safety rules
 
@@ -346,8 +405,10 @@ app for a service, we stop and decide together (options include accepting a
   scripts, no API keys, no AI calls, no ads.** The app makes requests only to
   its own files on GitHub Pages.
 - **No personal data about the child** is stored or sent anywhere. The app
-  doesn't record taps, usage, times or history. The only thing it stores on
-  the iPad is its own files and the last good `tiles.json`.
+  doesn't record taps, usage, times or history. The only things it stores,
+  on the iPad only, are: its own files, the last good `tiles.json`, the
+  parent's tile pictures, the scrambled PIN, and a short wrong-PIN lockout
+  timer.
 - **The feelings choice is never saved** — not in storage, not in the
   address bar, not in a log, not sent anywhere. It lives only in memory
   until the screen changes, and is forgotten on return to the feelings check.
@@ -355,15 +416,21 @@ app for a service, we stop and decide together (options include accepting a
 - The child's **name is not used** in the app, its title, or its files. (The
   repo and website are public.)
 - **This repository and site are public.** Anyone with the address can see
-  `tiles.json` (i.e. which shows are approved). Photos added later would be
-  public too. Rule: **no photos of the child, no family photos, nothing that
-  identifies the family or location.** Use pictures of objects, toys or
-  drawings instead.
-- **No scraped show artwork or logos.** Icons are emoji or original simple
-  images only.
+  `tiles.json` (i.e. which shows are approved) and anything in `/docs`.
+  Rule for the repo: **no photos of the child, no family photos, nothing that
+  identifies the family or location.**
+- **No show artwork, screenshots or logos in the repo or on the website.**
+  Repo icons are emoji or original simple images only. (Changed 30 November
+  2026 at the parent's request:) the parent **may** add their own pictures —
+  including screenshots of a show — through the parent screen (§3.4). These
+  stay **on the iPad only** and are never uploaded or published.
+- **The app never fetches pictures from the internet** (no Wikimedia,
+  Netflix or YouTube thumbnails). Considered and left out on 30 November 2026
+  to keep the no-third-party rule; may be revisited by the parent.
 - **No links that open the full YouTube app or a Netflix home page** (§6.2).
 - All external content (other sites' pages, images, fonts) is **forbidden**
-  inside the launcher. Strict Content Security Policy to enforce it.
+  inside the launcher. Strict Content Security Policy to enforce it (images
+  allowed only from the app itself and from on-device `blob:` pictures).
 - Pages served over HTTPS only.
 - Things the app cannot control, set on the iPad/services instead (outside
   this app): Netflix and YouTube Kids autoplay settings, profile locks, Screen
@@ -401,17 +468,10 @@ Draft format:
   could later apply featured/extra tiles; keep v1 working unchanged if
   `focus.json` doesn't exist.
 
-### 9.2 Parent screen behind a gate
+### 9.2 Parent screen — later additions
 
-- Reached by a hidden, deliberately awkward action (e.g. **press and hold a
-  small corner for 5 seconds**), then a question a non-reader can't answer
-  (e.g. a written sum like "seventeen plus eight", with number buttons).
-  Wrong answer → quietly back to the launcher; no hints, no counters.
-- Shows: which tiles loaded, any tiles hidden for bad links (and why), the
-  `tiles.json`/`focus.json` dates, a button to test each link, and a "refresh
-  app" button.
-- Read-only: it can't edit tiles (there's no server). Editing stays in GitHub.
-- Gate attempts are not recorded or stored.
+The parent screen itself is now in version 1 (§3.4). Later it may also show
+`focus.json` status and a button to test each tile's link.
 
 ### 9.3 Built-in screens (idea only)
 
@@ -425,11 +485,12 @@ pages (e.g. a still "calm picture" page). Not used in v1.
 - Accounts, logins, sync, multiple children, cloud storage.
 - Editing tiles inside the app.
 - Usage time limits, timers, rewards, schedules.
-- Sound, music, voice, animation, video previews, thumbnails from services.
+- Sound, music, voice, animation, video previews.
+- Fetching pictures or thumbnails from any online service (§8).
 - Search, browsing, recommendations.
 - Native app, App Store, Xcode, TestFlight, build tools.
 - Android or desktop support (may work, not tested).
-- The `focus.json` and parent screen features (designed only, §9).
+- The `focus.json` features (designed only, §9.1).
 - Controlling what happens **inside** Netflix/YouTube Kids after opening
   (autoplay, next episode, ads).
 
@@ -442,7 +503,11 @@ Answered (30 November 2026):
   the feelings check when the child comes back to the launcher.
 - App name: **"Calm Tiles"** (shown under the Home Screen icon and as the
   page title). Repository renamed to `calm-tiles` to match.
-- Build plan (Stages 0–4) approved.
+- Build plan approved; updated with a parent-screen stage (§12).
+- Faces: 😄 green, 😟 amber, 😡 red (angry) — strong, clear emotions.
+- Parent screen with a **default PIN** is in version 1 (§3.4), including
+  adding tile pictures from the iPad (stored on the iPad only).
+- Automatic pictures from online sources: **left out** (§8).
 - iPadOS: "latest"; exact version to be checked (§2).
 - Screen Time: "Allowed Websites Only" is used; the launcher will be added
   (§6.3 item 10).
@@ -453,3 +518,16 @@ Still open:
    YouTube Kids video or channel link. (In the Netflix app: open the show →
    Share → Copy. YouTube Kids may not offer sharing; then we'll find it on
    the YouTube Kids website.)
+
+## 12. Build plan (approved 30 November 2026; parent screen added same day)
+
+| Stage | What | Status |
+|-------|------|--------|
+| 0 | Link test page (§6.4) | Built; waiting for iPad results |
+| 1 | Feelings check + tile screen, placeholder tiles, design | Not started |
+| 2 | Home Screen app + offline (service worker), return-to-feelings | Not started |
+| 3 | Link handling (from Stage 0 results) + safety rules | Not started |
+| 4 | Parent screen: hidden corner + PIN, tile status, on-iPad pictures | Not started |
+| 5 | Parent guide for editing `tiles.json` + one review agent (gaps listed, not fixed) | Not started |
+
+Each stage: build → commit/push → exact iPad test steps → wait for results.

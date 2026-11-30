@@ -21,7 +21,8 @@ Read this and `SPEC.md` at the start of every session, before doing anything.
 
 1. **Spec first.** No app code for a feature that isn't in `SPEC.md`.
    If something new is needed, propose a spec change and wait for approval.
-2. **One stage at a time**, following the approved build plan.
+2. **One stage at a time**, following the approved build plan (SPEC §12).
+   Update the Status column in SPEC §12 as stages finish.
 3. After each stage: commit, push, then give **exact iPad test steps**
    (numbered, what to tap, what they should see, what counts as pass/fail),
    then **stop and wait** for their results. Don't start the next stage
@@ -63,7 +64,13 @@ Read this and `SPEC.md` at the start of every session, before doing anything.
 - **Don't put the child's name**, photos of the child, family photos, or
   anything identifying the family or location into the repo. The repo and
   site are **public**.
-- No scraped show artwork or logos. Emoji or original simple images only.
+- No show artwork, screenshots or logos **in the repo or website**. Emoji or
+  original simple images only. The parent's own tile pictures (which may be
+  show screenshots) are added via the parent screen and stay **on the iPad
+  only** — never upload, commit or publish them.
+- The app never fetches pictures (or anything else) from third-party sites.
+- The parent PIN is stored only as a salted hash on the iPad. Never log it,
+  send it, or store it in plain text.
 - Never add links to `youtube.com`, `youtu.be`, or Netflix home/browse pages.
   Only the link types allowed in SPEC §6.1.
 - The app is the front door, not the lock. Never describe it as a parental
