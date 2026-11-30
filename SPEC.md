@@ -37,8 +37,9 @@ game, so the child never has to browse Netflix or YouTube Kids.
 - Installed on the iPad via Safari → Share → **Add to Home Screen**, with
   "Open as Web App" left **on**. (On iPadOS 26 this is the default for every
   site added to the Home Screen.)
-- Target: the iPad's current iPadOS in Safari. **Open question:** which iPadOS
-  version is on the iPad? (Settings → General → About → iPadOS Version.)
+- Target: the iPad's current iPadOS in Safari. The parent reports the iPad is
+  on the **latest iPadOS** (exact number to be checked: Settings → General →
+  About → iPadOS Version). Write it here once known.
 
 ## 3. Screens (version 1)
 
@@ -216,8 +217,12 @@ could not read them. So most of this is uncertain, and the iPad test decides.
 9. Which Netflix profile opens. The Netflix app probably uses the last-used
    profile, or shows "Who's watching?". If the Kids profile has the title
    blocked, Netflix should refuse to play it, which is the correct outcome.
-10. Whether Screen Time's web content limits ("Allowed websites only") need
-    `quiet-logic.github.io` added for the launcher to load.
+10. How Screen Time's **"Allowed Websites Only"** interacts with the launcher.
+    The parent uses this setting and will add the launcher's address. Still
+    unknown: whether it also blocks the hand-off from a Netflix/YouTube Kids
+    web link into their apps. (If a link falls back to the *website* and that
+    site isn't allowed, being blocked is a safe outcome.) Stage 0 is tested
+    with this setting **on**, as the iPad will really be used.
 
 ### 6.4 How we'll test each one (Stage 0 of the build)
 
@@ -355,14 +360,20 @@ pages (e.g. a still "calm picture" page). Not used in v1.
 
 ## 11. Open questions for the parent
 
-1. Group view: group buttons + up to 6 tiles per group (my reading), or
-   6 tiles total on one screen? (§3.1)
-2. Which iPadOS version is on the iPad? (§2)
-3. Is Screen Time "web content" limiting turned on? If so, is it
-   "Limit Adult Websites" or "Allowed Websites Only"? (§6.3 item 10)
-4. For the Stage 0 link test: can you get one approved Netflix title link and
+Answered (30 November 2026):
+- **No screen may show more than 6 options in total.** The parent is
+  considering a red/amber/green feelings check before the tiles. Proposed
+  design awaiting confirmation; §3 will be rewritten once agreed.
+- iPadOS: "latest"; exact version to be checked (§2).
+- Screen Time: "Allowed Websites Only" is used; the launcher will be added
+  (§6.3 item 10).
+
+Still open:
+1. Confirm the feelings-check design (proposed in chat, 30 November 2026).
+2. Exact iPadOS version number.
+3. For the Stage 0 link test: can you get one approved Netflix title link and
    one YouTube Kids video or channel link? (In the Netflix app: open the show →
    Share → Copy. YouTube Kids may not offer sharing; then we'll find it on
    the YouTube Kids website.)
-5. App name under the Home Screen icon. Suggestion: something neutral like
+4. App name under the Home Screen icon. Suggestion: something neutral like
    **"Tiles"** (no child's name).
