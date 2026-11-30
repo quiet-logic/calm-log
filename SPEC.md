@@ -31,8 +31,8 @@ game, so the child never has to browse Netflix or YouTube Kids.
   repo's own notes (`SPEC.md`, `CLAUDE.md`, `README.md`), so those aren't
   published as part of the site. (The folder name is GitHub's rule; it does
   not mean "documentation" here.)
-- Repository: `quiet-logic/calm-tiles` (renamed from `calm-log`, 30 November 2026).
-- Expected address: `https://quiet-logic.github.io/calm-tiles/`
+- Repository: `quiet-logic/calm-log` (name kept as-is by the parent, 30 November 2026; the app itself is called "Calm Tiles").
+- Expected address: `https://quiet-logic.github.io/calm-log/`
   Because it lives in a sub-path, all paths in the app must be **relative**
   (e.g. `tiles.json`, not `/tiles.json`).
 - Installed on the iPad via Safari → Share → **Add to Home Screen**, with
@@ -502,7 +502,7 @@ Answered (30 November 2026):
   per feeling as in the §3.2 table; 5 tiles + Back tile; always restart at
   the feelings check when the child comes back to the launcher.
 - App name: **"Calm Tiles"** (shown under the Home Screen icon and as the
-  page title). Repository renamed to `calm-tiles` to match.
+  page title). The repository keeps its name, `calm-log`.
 - Build plan approved; updated with a parent-screen stage (§12).
 - Faces: 😄 green, 😟 amber, 😡 red (angry) — strong, clear emotions.
 - Parent screen with a **default PIN** is in version 1 (§3.4), including
