@@ -38,7 +38,7 @@ Read this and `SPEC.md` at the start of every session, before doing anything.
   no frameworks, no npm/package.json, no bundlers, no CDNs, no TypeScript.**
 - The web app lives in **`/docs`** (served by GitHub Pages). Repo-level docs
   (`SPEC.md`, `CLAUDE.md`, `README.md`) stay at the root, outside `/docs`.
-- The site runs under a sub-path (`/calm-log/`), so **all paths are relative**.
+- The site runs under a sub-path (`/calm-tiles/`), so **all paths are relative**.
 - This repo was repurposed for this app (30 November 2026); the old Python
   learning files were deleted and remain only in git history. Don't restore
   them unless asked.

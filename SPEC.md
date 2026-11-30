@@ -1,4 +1,4 @@
-# SPEC — Calm Launcher (home-screen web app)
+# SPEC — Calm Tiles (home-screen web app)
 
 Status: **Draft for approval** · Written and updated: Monday 30 November 2026
 Owner: the parent (works from an iPhone only; no computer).
@@ -31,7 +31,8 @@ game, so the child never has to browse Netflix or YouTube Kids.
   repo's own notes (`SPEC.md`, `CLAUDE.md`, `README.md`), so those aren't
   published as part of the site. (The folder name is GitHub's rule; it does
   not mean "documentation" here.)
-- Expected address: `https://quiet-logic.github.io/calm-log/`
+- Repository: `quiet-logic/calm-tiles` (renamed from `calm-log`, 30 November 2026).
+- Expected address: `https://quiet-logic.github.io/calm-tiles/`
   Because it lives in a sub-path, all paths in the app must be **relative**
   (e.g. `tiles.json`, not `/tiles.json`).
 - Installed on the iPad via Safari → Share → **Add to Home Screen**, with
@@ -426,8 +427,9 @@ Answered (30 November 2026):
 - **Feelings check confirmed:** green/amber/red check first (§3.1); tiles
   per feeling as in the §3.2 table; 5 tiles + Back tile; always restart at
   the feelings check when the child comes back to the launcher.
-- App name: **"Tiles"** as a placeholder (the parent doesn't love it; to be
-  replaced later).
+- App name: **"Calm Tiles"** (shown under the Home Screen icon and as the
+  page title). Repository renamed to `calm-tiles` to match.
+- Build plan (Stages 0–4) approved.
 - iPadOS: "latest"; exact version to be checked (§2).
 - Screen Time: "Allowed Websites Only" is used; the launcher will be added
   (§6.3 item 10).
@@ -438,7 +440,3 @@ Still open:
    YouTube Kids video or channel link. (In the Netflix app: open the show →
    Share → Copy. YouTube Kids may not offer sharing; then we'll find it on
    the YouTube Kids website.)
-3. Keep the repo name `calm-log` or rename it? It sets the web address, so
-   decide before Stage 0 (renaming later means re-adding to the Home Screen
-   and Screen Time).
-4. A permanent app name (any time; "Tiles" until then).

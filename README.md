@@ -1,4 +1,4 @@
-# Calm Launcher
+# Calm Tiles
 
 A calm, simple home-screen web app for a child's iPad: big picture tiles that
 open specific, parent-approved shows and games.
