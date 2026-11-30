@@ -1,18 +1,10 @@
-# calm-log & name-format
+# Calm Launcher
 
-This repo contains two small learning/portfolio projects.
+A calm, simple home-screen web app for a child's iPad: big picture tiles that
+open specific, parent-approved shows and games.
 
-## 1) `name-format` (installable package + CLI)
-A robust personal-name formatter handling:
-- Irish O'/Ó
-- Mc/Mac
-- Initials
-- Hyphens
-- Particles (de/van/von)
+- What it is and the rules it follows: [SPEC.md](SPEC.md)
+- Standing rules for Claude sessions: [CLAUDE.md](CLAUDE.md)
+- The app itself (once built) lives in `/docs` and is served by GitHub Pages.
 
-### CLI usage:
-python3 -m name_format.cli "ó brien"
-namefmt "mary-kate o'reilly"
-
-### Tests
-make test
+Status: specification written; app not built yet.

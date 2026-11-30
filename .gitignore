@@ -1,9 +1,1 @@
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.venv/
-venv/
-ENV/
-*.log
-calm_log.jsonl
+.DS_Store

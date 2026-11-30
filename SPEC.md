@@ -28,7 +28,8 @@ game, so the child never has to browse Netflix or YouTube Kids.
 - Hosted on **GitHub Pages** from this repository (it is public, so Pages is free).
 - The app's files live in the **`/docs` folder**. GitHub Pages can only serve a
   branch's root or its `/docs` folder; `/docs` keeps the app separate from the
-  older Python files in this repo. (The folder name is GitHub's rule; it does
+  repo's own notes (`SPEC.md`, `CLAUDE.md`, `README.md`), so those aren't
+  published as part of the site. (The folder name is GitHub's rule; it does
   not mean "documentation" here.)
 - Expected address: `https://quiet-logic.github.io/calm-log/`
   Because it lives in a sub-path, all paths in the app must be **relative**

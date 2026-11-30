@@ -39,7 +39,9 @@ Read this and `SPEC.md` at the start of every session, before doing anything.
 - The web app lives in **`/docs`** (served by GitHub Pages). Repo-level docs
   (`SPEC.md`, `CLAUDE.md`, `README.md`) stay at the root, outside `/docs`.
 - The site runs under a sub-path (`/calm-log/`), so **all paths are relative**.
-- **Don't touch the older Python files** in the repo root unless asked.
+- This repo was repurposed for this app (30 November 2026); the old Python
+  learning files were deleted and remain only in git history. Don't restore
+  them unless asked.
 - The service worker cache name includes a version. **Bump it whenever any
   app file changes**, or the iPad will keep the old version.
 - `tiles.json` is fetched network-first with a cached fallback. The app never
