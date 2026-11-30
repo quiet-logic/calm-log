@@ -1,0 +1,85 @@
+/* Stage 0 link test page. Plain, calm, big buttons. */
+
+:root {
+  --bg: #f4f1ea;        /* warm off-white */
+  --ink: #3b3a36;       /* soft charcoal text */
+  --muted: #6d6a62;
+  --card: #e7e2d6;
+  --button: #d9e1dc;    /* soft sage */
+  --button-press: #c5d0c9;
+  --line: #cfc9bb;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.45 -apple-system, system-ui, sans-serif;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+           max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+main { max-width: 760px; margin: 0 auto; }
+
+h1 { font-size: 1.6rem; margin: 0.2em 0; }
+h2 { font-size: 1.2rem; margin: 1.4em 0 0.4em; }
+
+.where { margin: 0 0 0.5em; color: var(--muted); }
+.note  { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.8em; }
+
+label { display: block; margin: 0.9em 0 0.25em; font-weight: 600; }
+
+input {
+  width: 100%;
+  font-size: 17px;            /* 16px or more stops iPad zooming in on tap */
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fbfaf6;
+  color: var(--ink);
+}
+
+.row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1em; }
+
+button, .test a {
+  font: inherit;
+  border: 0;
+  border-radius: 14px;
+  background: var(--button);
+  color: var(--ink);
+  padding: 16px 20px;
+  min-height: 60px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:active, .test a:active { background: var(--button-press); }
+button.quiet { background: var(--card); }
+
+.problems { color: #7a4a3a; }
+
+.group { margin: 1.2em 0 0.4em; font-weight: 700; }
+
+.test {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 12px;
+  margin: 10px 0;
+}
+.test a {
+  display: block;
+  text-decoration: none;
+  font-weight: 700;
+  text-align: center;
+}
+.test .what { margin: 8px 4px 2px; font-size: 0.95rem; }
+.test code {
+  display: block;
+  margin: 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  word-break: break-all;
+}

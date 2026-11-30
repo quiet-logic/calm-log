@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <!-- Stage 0: parent-only page for testing which link formats open the right app.
+       Not part of the child's launcher, and not linked from it. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Only this site's own files may load. No outside scripts, styles, fonts or images. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <!-- Lets "Add to Home Screen" open this page as a web app, like the real launcher will. -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Link Test">
+  <title>Link Test</title>
+  <link rel="stylesheet" href="linktest.css">
+</head>
+<body>
+  <main>
+    <h1>Link test</h1>
+    <p class="where">You are viewing this in: <strong id="mode">…</strong></p>
+
+    <section>
+      <h2>1. Paste your links</h2>
+      <p class="note">Kept only on this iPad so you don't have to paste again.
+        Nothing is sent anywhere. Safari and the Home Screen version keep
+        separate copies, so paste once in each.</p>
+
+      <label for="netflix">Netflix show link</label>
+      <input id="netflix" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+             spellcheck="false" placeholder="https://www.netflix.com/title/…">
+
+      <label for="ytk">YouTube Kids video link</label>
+      <input id="ytk" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+             spellcheck="false" placeholder="https://www.youtubekids.com/watch?v=…">
+
+      <label for="channel">YouTube Kids channel link (optional)</label>
+      <input id="channel" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+             spellcheck="false" placeholder="https://www.youtubekids.com/channel/UC…">
+
+      <label for="game">Game link (optional)</label>
+      <input id="game" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+             spellcheck="false" placeholder="https://… or app link">
+
+      <div class="row">
+        <button id="make" type="button">Make test buttons</button>
+        <button id="forget" type="button" class="quiet">Forget links</button>
+      </div>
+      <p id="problems" class="problems" hidden></p>
+    </section>
+
+    <section>
+      <h2>2. Tap each button, then come back here</h2>
+      <p class="note">For each one, note the code (e.g. N1) and what happened:<br>
+        ✅ opened the right app at the right show<br>
+        🟡 opened the app but not at the show, or asked "Open in …?" first<br>
+        🔴 opened a web page, was blocked, or did nothing</p>
+      <div id="tests"></div>
+    </section>
+  </main>
+  <script src="linktest.js"></script>
+</body>
+</html>

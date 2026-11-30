@@ -284,29 +284,42 @@ could not read them. So most of this is uncertain, and the iPad test decides.
 ### 6.4 How we'll test each one (Stage 0 of the build)
 
 A separate **link test page** (`docs/linktest.html`), not part of the child's
-launcher. The parent pastes one real link (a Netflix title share link, a
-YouTube Kids video or channel link). The page builds each candidate format
-as a big labelled button. Nothing is saved or sent anywhere.
+launcher and not linked from it. The parent pastes real links (a Netflix
+title link, a YouTube Kids video link, optionally a channel and a game). The
+page builds each candidate format as a big labelled button. The pasted links
+are remembered **on that iPad only** (so they needn't be re-pasted after each
+tap), with a "Forget links" button; nothing is sent anywhere. The page shows
+whether it's running in Safari or as a Home Screen app.
 
 Each button is tapped twice: once from **Safari**, once from the
-**Home Screen web app**. The parent records what happened for each:
+**Home Screen web app**, with Screen Time "Allowed Websites Only" on. The
+parent records what happened for each:
 
 - ✅ Opened the right app at the right show
-- 🟡 Opened the app but at its home screen, or asked "Open in …?" first
-- 🔴 Opened a web page instead / did nothing
+- 🟡 Opened the app but not at the show, or asked "Open in …?" first
+- 🔴 Opened a web page, was blocked, or did nothing
 
 Candidates to test:
 
 | # | Format | Service |
 |---|--------|---------|
-| N1 | `https://www.netflix.com/title/<n>` | Netflix |
+| N1 | `https://www.netflix.com/title/<n>` — normal link | Netflix |
 | N2 | same, opened as a new window (`target="_blank"`) | Netflix |
-| N3 | `nflx://www.netflix.com/title/<n>` | Netflix |
-| Y1 | `https://www.youtubekids.com/watch?v=<id>` | YouTube Kids |
+| N3 | same, opened by the page's code (`location.href`) | Netflix |
+| N4 | `nflx://www.netflix.com/title/<n>` | Netflix |
+| N5 | `nflx://title/<n>` (a guess) | Netflix |
+| Y1 | `https://www.youtubekids.com/watch?v=<id>` — normal link | YouTube Kids |
 | Y2 | same, opened as a new window | YouTube Kids |
-| Y3 | `https://www.youtubekids.com/channel/<id>` | YouTube Kids |
-| Y4 | `youtubekids://` (app only) | YouTube Kids |
-| G1 | one game's link the parent chooses | Games |
+| Y3 | same, opened by the page's code | YouTube Kids |
+| Y4 | `youtubekids://watch?v=<id>` (a guess) | YouTube Kids |
+| Y5 | `youtubekids://` (app only) | YouTube Kids |
+| C1 | `https://www.youtubekids.com/channel/<id>` — normal link | YouTube Kids |
+| C2 | same, opened as a new window | YouTube Kids |
+| G1 | the game link — normal link | Games |
+| G2 | same, opened as a new window | Games |
+
+(N3/Y3 matter because the launcher may open links from code, e.g. to stop a
+double tap opening twice.)
 
 The results go into this section, and §6.1 is updated, **before** the
 launcher's link handling is built. If no format works from the Home Screen web
