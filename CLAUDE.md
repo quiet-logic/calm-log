@@ -46,7 +46,7 @@ Read this and `SPEC.md` at the start of every session, before doing anything.
   app file changes**, or the iPad will keep the old version.
 - `tiles.json` is fetched network-first with a cached fallback. The app never
   writes `tiles.json` or `focus.json`.
-- Invalid data must never show an error to the child (see SPEC §3.2).
+- Invalid data must never show an error to the child (see SPEC §3.3).
 - Keep code small, readable and commented in plain English, so the owner can
   follow it on a phone screen.
 - You can check the app in this container's headless browser (Playwright/
@@ -58,6 +58,8 @@ Read this and `SPEC.md` at the start of every session, before doing anything.
 - No analytics, tracking, cookies, accounts, third-party scripts, external
   fonts/images, API keys, AI calls or ads in the app.
 - The app sends nothing anywhere and stores nothing about the child.
+  In particular, **the feelings check choice is never stored, logged, put in
+  the address bar, or sent** (SPEC §8).
 - **Don't put the child's name**, photos of the child, family photos, or
   anything identifying the family or location into the repo. The repo and
   site are **public**.
@@ -69,6 +71,9 @@ Read this and `SPEC.md` at the start of every session, before doing anything.
 
 ## Design (never break these)
 
+- **Never more than 6 things to tap on any screen** (feelings check: 3;
+  tile screen: up to 5 tiles + Back). Always restart at the feelings check
+  when the app comes back into view.
 - Muted colours. No animation except the gentle tap response. No sounds,
   autoplay, flashing, badges, timers or rewards. No scrolling in the child's
   view. Portrait and landscape. Big tap targets. Long-press disabled on tiles.

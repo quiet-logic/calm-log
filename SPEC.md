@@ -1,6 +1,6 @@
 # SPEC — Calm Launcher (home-screen web app)
 
-Status: **Draft for approval** · Written: Monday 30 November 2026
+Status: **Draft for approval** · Written and updated: Monday 30 November 2026
 Owner: the parent (works from an iPhone only; no computer).
 
 This document is the single source of truth for what the app is and is not.
@@ -43,52 +43,96 @@ game, so the child never has to browse Netflix or YouTube Kids.
 
 ## 3. Screens (version 1)
 
-### 3.1 Home screen (the only screen in v1)
+**Firm rule: no screen ever shows more than 6 things to tap.**
+
+The child's path is always: **feelings check → tiles for that feeling →
+(opens a show or game) → back to the feelings check.**
+
+### 3.1 Screen 1 — Feelings check ("How do you feel?")
 
 ```
- ┌──────────────────────────────────────────────┐
- │   [ 📺 Watch ]   [ 🎲 Play ]   [ 🌿 Calm ]     │  ← group buttons
- │                                              │
- │   ┌────────┐   ┌────────┐   ┌────────┐       │
- │   │   🐻   │   │   🚂   │   │   🐟   │       │  ← up to 6 tiles
- │   │ Bears  │   │ Trains │   │  Fish  │       │     of the chosen group
- │   └────────┘   └────────┘   └────────┘       │
- │   ┌────────┐   ┌────────┐   ┌────────┐       │
- │   │   …    │   │   …    │   │   …    │       │
- │   └────────┘   └────────┘   └────────┘       │
- └──────────────────────────────────────────────┘
+ landscape                                   portrait
+ ┌──────────────────────────────────────┐    ┌────────────┐
+ │  ┌────────┐  ┌────────┐  ┌────────┐  │    │ ┌────────┐ │
+ │  │   🙂   │  │   😐   │  │   😣   │  │    │ │   🙂   │ │
+ │  │ Green  │  │ Amber  │  │  Red   │  │    │ └────────┘ │
+ │  └────────┘  └────────┘  └────────┘  │    │ ┌────────┐ │
+ └──────────────────────────────────────┘    │ │   😐   │ │
+                                             │ └────────┘ │
+                                             │ ┌────────┐ │
+                                             │ │   😣   │ │
+                                             │ └────────┘ │
+                                             └────────────┘
 ```
 
-- Top: three large **group buttons** — Watch, Play, Calm — each with a picture
-  and a word. The selected group is shown with a calm, clear difference (a
-  filled background), not by colour alone.
-- Below: the enabled tiles of the selected group, **at most 6**, in the order
-  they appear in `tiles.json`. If a group has more than 6 enabled tiles, only
-  the first 6 are shown. **No scrolling.**
+- **3 options**: Green 🙂, Amber 😐, Red 😣 — big face pictures on **muted**
+  green, amber and red backgrounds (see §5). Each has a face *and* a colour,
+  so it never relies on colour alone. The small word under each is for the
+  parent and screen readers; the child doesn't need to read it.
+- No question text is required; the faces are the question.
+- Layout: landscape → 3 side by side; portrait → 3 stacked.
+- This is **always** the first screen: when the app is opened, and **every
+  time the child comes back to it** (e.g. after watching a show and returning
+  to the launcher). The app does this by resetting to this screen whenever it
+  comes back into view.
+- **The choice is never stored, recorded or sent** (see §8). It only decides
+  which tiles are shown next, and is forgotten immediately.
+- The faces may later be swapped for original drawn pictures; emoji first.
+
+### 3.2 Screen 2 — Tiles for that feeling
+
+```
+ landscape (3 × 2)                           portrait (2 × 3)
+ ┌──────────────────────────────────────┐    ┌──────────────────┐
+ │  ┌────────┐  ┌────────┐  ┌────────┐  │    │ ┌──────┐┌──────┐ │
+ │  │   🐻   │  │   🚂   │  │   🐟   │  │    │ │  🐻  ││  🚂  │ │
+ │  │ Bears  │  │ Trains │  │  Fish  │  │    │ └──────┘└──────┘ │
+ │  └────────┘  └────────┘  └────────┘  │    │ ┌──────┐┌──────┐ │
+ │  ┌────────┐  ┌────────┐  ┌────────┐  │    │ │  🐟  ││  …   │ │
+ │  │   …    │  │   …    │  │   🏠   │  │    │ └──────┘└──────┘ │
+ │  │        │  │        │  │  Back  │  │    │ ┌──────┐┌──────┐ │
+ │  └────────┘  └────────┘  └────────┘  │    │ │  …   ││  🏠  │ │
+ └──────────────────────────────────────┘    │ └──────┘└──────┘ │
+                                             └──────────────────┘
+```
+
+- **Up to 5 tiles + 1 Back tile = at most 6 options.**
+- Shows the enabled tiles whose `feelings` list includes the chosen feeling
+  (§4), in the order they appear in `tiles.json`. If more than 5 match, only
+  the first 5 are shown. **No scrolling.**
+- Agreed starting guide for which tiles suit which feeling (the parent
+  decides per tile in `tiles.json`; the app doesn't enforce this):
+
+  | Feeling | Suggested tiles |
+  |---------|-----------------|
+  | 🟢 Green | A mix of Watch and Play |
+  | 🟠 Amber | Calm + gentle Watch |
+  | 🔴 Red   | Calm only |
+
+- The **Back tile** (🏠) is always in the **last position** (bottom-right),
+  same size as the others, on a plain neutral background. Tapping it returns
+  to the feelings check.
+- The screen's background is a very faint tint of the chosen feeling's
+  colour, so the child can see which choice they made. Tiles stay neutral.
+- Tapping a tile: a gentle press response (§5), then its link opens.
+- If no tiles match, the screen shows only the Back tile in a calm, empty
+  space. No message.
 - Layout: landscape → 3 columns × 2 rows; portrait → 2 columns × 3 rows.
-  Tiles grow to fill the screen; minimum tile size is far above Apple's 44 pt
-  minimum tap target (aim for ≥ 160 pt on the short side).
-- On opening, the app shows the **Watch** group. It does not remember the last
-  group in v1 (predictable is calmer). A later `focus.json` may set this.
-- Tapping a tile: a gentle press response (see §5), then the tile's link opens.
-- A group with no enabled tiles shows a calm empty space, no message.
+  Tiles grow to fill the screen; aim for ≥ 160 pt on the short side (far
+  above Apple's 44 pt minimum tap target).
 
-> **Open question:** I've read "three groups, max 6 tiles visible at once" as
-> *group buttons + up to 6 tiles of the chosen group*. The alternative is a
-> single screen with at most 6 tiles in total across all three groups. Please
-> confirm which you meant.
-
-### 3.2 When something goes wrong (never a scary screen)
+### 3.3 When something goes wrong (never a scary screen)
 
 - `tiles.json` missing, broken, or offline → use the **last good copy** saved
-  on the iPad. The child sees the normal screen.
-- No good copy has ever been loaded → a plain, quiet screen with a single
-  simple picture (e.g. 🌙) and no error text.
-- A tile with an invalid or disallowed link (see §6.3) is **not shown**.
+  on the iPad. The child sees the normal screens.
+- No good copy has ever been loaded → the feelings check still works; the
+  tile screen shows only the Back tile. No error text.
+- A tile with a missing field, an unknown group or feeling, or an invalid or
+  disallowed link (§6.2) is **not shown**.
 - Problems are only ever reported in the parent screen (later) or the
   browser's developer console, never to the child.
 
-### 3.3 Later screens (designed for, not built in v1)
+### 3.4 Later screens (designed for, not built in v1)
 
 - **Parent screen** behind a parent gate (see §9.2).
 
@@ -105,6 +149,7 @@ The app never writes to it.
       "id": "bears-show",
       "label": "Bears",
       "group": "watch",
+      "feelings": ["green", "amber"],
       "link": "https://www.netflix.com/title/00000000",
       "icon": "🐻",
       "enabled": true
@@ -117,7 +162,8 @@ The app never writes to it.
 |-----------|----------|-------|
 | `id`      | yes | Unique. Lowercase letters, digits and hyphens only (e.g. `bears-show`). Never changes once used — `focus.json` will refer to it. |
 | `label`   | yes | Short word or two shown under the picture. Aim for ≤ 12 characters. The child won't read it; it helps the parent and screen readers. |
-| `group`   | yes | Exactly one of `watch`, `play`, `calm`. Anything else → tile not shown. |
+| `group`   | yes | Exactly one of `watch`, `play`, `calm`. Not shown to the child; it's for the parent's organising and decides which link types are allowed (§6.1). Anything else → tile not shown. |
+| `feelings`| yes | A list of one or more of `"green"`, `"amber"`, `"red"`. The tile appears on the tile screen for each feeling listed. Empty list or unknown values only → tile not shown. |
 | `link`    | yes | A direct link to one approved thing (see §6). Empty string `""` = placeholder: the tile shows but tapping does nothing. |
 | `icon`    | yes | Either an emoji (e.g. `"🐻"`) or a relative path to an original image in `docs/icons/` (e.g. `"icons/bears.png"`). A value ending in `.png`, `.jpg`, `.jpeg`, `.webp` or `.svg` is treated as an image; anything else as text/emoji. |
 | `enabled` | yes | `true` to show, `false` to hide without deleting. |
@@ -125,11 +171,17 @@ The app never writes to it.
 Other rules:
 - `version` lets the format change later without breaking old files.
 - Unknown extra fields are ignored (so the format can grow).
-- Order in the file = order on screen.
+- Order in the file = order on screen. Only the first 5 matching tiles per
+  feeling are shown, so put favourites first.
+- The Back tile is built into the app; it is not in `tiles.json`.
+- Field names and the parent-facing rules were confirmed by the parent:
+  id, label, group, link, icon, enabled, plus `feelings` (added 30 November
+  2026 with the feelings check).
 - JSON is fussy (a missing comma breaks the whole file). That's why the app
-  falls back to the last good copy (§3.2). A short "how to edit safely" guide
+  falls back to the last good copy (§3.3). A short "how to edit safely" guide
   will be written for the parent.
-- Group names and group pictures are fixed in the app in v1 (not in the file).
+- The three feelings (colours, faces, words) and the Back tile are fixed in
+  the app in v1 (not in the file).
 - Version 1 ships with **placeholder tiles** only (emoji icons, empty or
   test links), until the parent finalises the approved list.
 
@@ -138,6 +190,10 @@ Other rules:
 - **Muted colours.** Soft, low-saturation palette (e.g. warm off-white or
   soft grey-blue background, gentle pastel tile backgrounds). No pure white on
   black, no neon, no red alerts.
+- **Feelings colours are muted versions**, not traffic-light colours: soft
+  sage (green), soft honey (amber), soft clay/terracotta (red). Always paired
+  with a face, never colour alone. Exact colours to be checked on the iPad in
+  Stage 1.
 - **No motion** beyond a gentle tap response: a tile slightly darkens and
   shrinks a little (about 3%) for under 150 ms. With iPad "Reduce Motion" on,
   only the darkening happens.
@@ -258,7 +314,7 @@ app for a service, we stop and decide together (options include accepting a
 
 ## 7. Offline
 
-- The launcher itself (page, styles, script, icons, group pictures and the
+- The launcher itself (page, styles, script, icons, feelings faces and the
   last good `tiles.json`) works with no internet, via a **service worker**.
 - `tiles.json` is fetched **network-first**: when online, the newest version
   is always used (so the parent's edits appear on the next open); when
@@ -278,6 +334,10 @@ app for a service, we stop and decide together (options include accepting a
 - **No personal data about the child** is stored or sent anywhere. The app
   doesn't record taps, usage, times or history. The only thing it stores on
   the iPad is its own files and the last good `tiles.json`.
+- **The feelings choice is never saved** — not in storage, not in the
+  address bar, not in a log, not sent anywhere. It lives only in memory
+  until the screen changes, and is forgotten on return to the feelings check.
+  How the child feels is personal data about the child.
 - The child's **name is not used** in the app, its title, or its files. (The
   repo and website are public.)
 - **This repository and site are public.** Anyone with the address can see
@@ -308,19 +368,20 @@ Draft format:
 {
   "version": 1,
   "week_of": "2026-12-07",
-  "start_group": "watch",
   "featured": ["bears-show", "trains-game"],
   "calm_tile": {
     "id": "calm-down",
     "label": "Calm",
+    "feelings": ["amber", "red"],
     "link": "https://www.youtubekids.com/watch?v=...",
     "icon": "🌙"
   }
 }
 ```
-- `featured`: tile `id`s from `tiles.json` to show first in their group.
-- `calm_tile`: one extra tile always shown in the Calm group (counts toward
-  the 6). Same link rules as any tile.
+- `featured`: tile `id`s from `tiles.json` to show first on whichever
+  feelings screens they already belong to.
+- `calm_tile`: one extra tile for the week, shown first on the feelings
+  screens it lists (it counts toward the 5). Same link rules as any tile.
 - `week_of` is just for the parent's reference (a Monday, `YYYY-MM-DD`).
 - So v1 must: keep tile `id`s stable; build the tile list in one place that
   could later apply featured/extra tiles; keep v1 working unchanged if
@@ -361,19 +422,23 @@ pages (e.g. a still "calm picture" page). Not used in v1.
 ## 11. Open questions for the parent
 
 Answered (30 November 2026):
-- **No screen may show more than 6 options in total.** The parent is
-  considering a red/amber/green feelings check before the tiles. Proposed
-  design awaiting confirmation; §3 will be rewritten once agreed.
+- **No screen may show more than 6 options in total.**
+- **Feelings check confirmed:** green/amber/red check first (§3.1); tiles
+  per feeling as in the §3.2 table; 5 tiles + Back tile; always restart at
+  the feelings check when the child comes back to the launcher.
+- App name: **"Tiles"** as a placeholder (the parent doesn't love it; to be
+  replaced later).
 - iPadOS: "latest"; exact version to be checked (§2).
 - Screen Time: "Allowed Websites Only" is used; the launcher will be added
   (§6.3 item 10).
 
 Still open:
-1. Confirm the feelings-check design (proposed in chat, 30 November 2026).
-2. Exact iPadOS version number.
-3. For the Stage 0 link test: can you get one approved Netflix title link and
-   one YouTube Kids video or channel link? (In the Netflix app: open the show →
+1. Exact iPadOS version number.
+2. For the Stage 0 link test: one approved Netflix title link and one
+   YouTube Kids video or channel link. (In the Netflix app: open the show →
    Share → Copy. YouTube Kids may not offer sharing; then we'll find it on
    the YouTube Kids website.)
-4. App name under the Home Screen icon. Suggestion: something neutral like
-   **"Tiles"** (no child's name).
+3. Keep the repo name `calm-log` or rename it? It sets the web address, so
+   decide before Stage 0 (renaming later means re-adding to the Home Screen
+   and Screen Time).
+4. A permanent app name (any time; "Tiles" until then).
